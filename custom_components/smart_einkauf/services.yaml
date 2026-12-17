@@ -1,0 +1,60 @@
+add_item:
+  name: Artikel hinzufügen
+  description: Setzt einen Artikel auf die Einkaufsliste (z. B. per Sprachassistent). Unbekannte Artikel lösen die Läden-Abfrage aus.
+  fields:
+    name:
+      name: Artikel
+      required: true
+      example: Tomaten
+      selector:
+        text:
+    quantity:
+      name: Menge
+      example: 500
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: any
+          mode: box
+    unit:
+      name: Einheit
+      example: g
+      selector:
+        select:
+          options: ["Stück", "Packung", "Dose", "Flasche", "Kiste", "Sixpack", "Bund", "g", "kg", "ml", "l"]
+    source:
+      name: Herkunft
+      description: Optional, z. B. eine Automation oder ein Rezeptname. Kann mit remove_source wieder entfernt werden.
+      example: Wochenplan
+      selector:
+        text:
+import_items:
+  name: Artikel importieren
+  description: Mehrere Artikel auf einmal (z. B. aus einer Automation).
+  fields:
+    items:
+      name: Artikel
+      required: true
+      description: Liste aus Texten oder Objekten mit name, quantity, unit.
+      example: '[{"name": "Hackfleisch", "quantity": 500, "unit": "g"}, "Lasagneplatten"]'
+      selector:
+        object:
+    source:
+      name: Herkunft
+      example: Lasagne
+      selector:
+        text:
+remove_source:
+  name: Herkunft entfernen
+  description: Entfernt alle Mengen, die mit dieser Herkunft hinzugefügt wurden.
+  fields:
+    source:
+      name: Herkunft
+      required: true
+      example: Lasagne
+      selector:
+        text:
+clear_list:
+  name: Liste leeren
+  description: Entfernt alle Artikel von der Liste (ohne Lerneffekt). Bekannte Artikel bleiben erhalten.

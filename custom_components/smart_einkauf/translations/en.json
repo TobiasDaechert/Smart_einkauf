@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Einkauf",
+        "description": "Set up the learning shopping list. Afterwards open “Einkauf” in the sidebar or add the card “custom:smart-einkauf-card” to a dashboard."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Smart Einkauf is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smart Einkauf – Options",
+        "description": "Inbox list: new entries of this to-do list are moved to the shopping list automatically. For Amazon Echo pick the Alexa shopping list from the “Alexa Devices” integration. Leave empty to disable.",
+        "data": {
+          "inbox_entity": "Inbox list (e.g. Alexa shopping list)"
+        }
+      }
+    }
+  }
+}
