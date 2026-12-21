@@ -11,7 +11,7 @@
   const CLIENT_ID = location.origin + BASE;
   const REDIRECT = location.origin + BASE;
   const LS_AUTH = "se_app_auth", LS_USER = "se_app_user", LS_HIDE_INSTALL = "se_app_hide_install";
-  const VERSION = "2.0.0";
+  const VERSION = "2.0.1";
   const DE = (navigator.language || "de").toLowerCase().startsWith("de");
   const T = (de, en) => (DE ? de : en);
 

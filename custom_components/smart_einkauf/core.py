@@ -22,8 +22,9 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 
-from .const import (APP_FILES, APP_URL, CARD_URL, DOMAIN, EVENT_CHANGED, EVENT_UNKNOWN,
+from .const import (APP_FILES, APP_URL, CARD_URL, CONF_INBOX, DOMAIN, EVENT_CHANGED, EVENT_UNKNOWN,
                     STORAGE_KEY, STORAGE_VERSION, VERSION)
+from .inbox import Inbox
 from .logic import UNITS, ShoppingData
 
 _LOGGER = logging.getLogger(__name__)
@@ -36,7 +37,8 @@ ALLOWED_OPS = {
     "check", "undo_check", "resolve_resort", "clear_list", "set_settings", "review_start", "review_save",
     "finish_shopping", "set_cost_transfer",
 }
-KOSTEN_DOMAIN = "kosten"          # optionale, separate Integration für die Kostenteilung
+KOSTEN_DOMAIN = "kosten"          # optionale, separate Integration für die Kostenteilung (nicht Teil dieses Pakets)
+PLATFORMS = ["todo"]              # To-do-Liste „Einkaufsliste“ für Sprachbefehle über Assist
 
 
 class Manager:
@@ -365,6 +367,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         domain_data["registered"] = True
 
     _register_services(hass)
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # Eingangsliste, z. B. Alexa-Einkaufsliste aus „Alexa Devices“ (Optionen der Integration)
+    inbox_entity = entry.options.get(CONF_INBOX)
+    if inbox_entity:
+        entry.async_on_unload(Inbox(hass, mgr, inbox_entity).start())
+
+    async def _options_changed(hass_: HomeAssistant, entry_: ConfigEntry) -> None:
+        await hass_.config_entries.async_reload(entry_.entry_id)
+    entry.async_on_unload(entry.add_update_listener(_options_changed))
 
     # eigene Seite „Einkauf“ in der Seitenleiste
     if "einkauf" not in hass.data.get("frontend_panels", {}):
@@ -398,6 +410,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     mgr: Manager = hass.data[DOMAIN]["manager"]
+    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        return False
     await mgr.store.async_save(mgr.data.data)
     frontend.async_remove_panel(hass, "einkauf")
     for service in ("add_item", "import_items", "remove_source", "clear_list"):

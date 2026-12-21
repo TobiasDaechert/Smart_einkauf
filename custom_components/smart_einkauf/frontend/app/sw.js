@@ -1,7 +1,7 @@
 /* Smart Einkauf – Offline-App: hält die App-Dateien auf dem Handy bereit.
  * Daten (Liste, Läden …) laufen NICHT über diesen Zwischenspeicher, sondern über
  * die Verbindung zu Home Assistant bzw. den Offline-Speicher der Einkaufsliste. */
-const CACHE = "se-app-v4";
+const CACHE = "se-app-v5";
 const SHELL = [
   "/smart_einkauf_app/",
   "/smart_einkauf_app/app.js",

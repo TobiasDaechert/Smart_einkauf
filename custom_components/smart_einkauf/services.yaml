@@ -25,13 +25,13 @@ add_item:
           options: ["Stück", "Packung", "Dose", "Flasche", "Kiste", "Sixpack", "Bund", "g", "kg", "ml", "l"]
     source:
       name: Herkunft
-      description: Optional, z. B. Rezeptname. Kann mit remove_source wieder entfernt werden.
-      example: Lasagne
+      description: Optional, z. B. eine Automation oder ein Rezeptname. Kann mit remove_source wieder entfernt werden.
+      example: Wochenplan
       selector:
         text:
 import_items:
   name: Artikel importieren
-  description: Mehrere Artikel auf einmal (z. B. Zutaten aus der Rezepte-App).
+  description: Mehrere Artikel auf einmal (z. B. aus einer Automation).
   fields:
     items:
       name: Artikel
@@ -47,7 +47,7 @@ import_items:
         text:
 remove_source:
   name: Herkunft entfernen
-  description: Entfernt alle Mengen, die mit dieser Herkunft (z. B. Rezept) hinzugefügt wurden.
+  description: Entfernt alle Mengen, die mit dieser Herkunft hinzugefügt wurden.
   fields:
     source:
       name: Herkunft

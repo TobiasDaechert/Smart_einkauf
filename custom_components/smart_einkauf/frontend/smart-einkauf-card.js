@@ -3,7 +3,7 @@
  *  Optionen: pending_popup (true/false) \u2013 L\u00e4den-Abfrage f\u00fcr unbekannte Artikel auf diesem Ger\u00e4t zeigen
  */
 (() => {
-const VERSION = "2.0.0";
+const VERSION = "2.0.1";
 const LS_CACHE = "se_cache", LS_QUEUE = "se_queue", LS_ICONS = "se_icons", SS_STORE = "se_store";
 
 // ---------------------------------------------------------------- Hilfen
@@ -30,14 +30,24 @@ const LS_LANG = "se_lang";
 const t = (s, ...a) => { const r = LANG === "en" && EN[s] !== undefined ? EN[s] : s; return r.replace(/\{(\d)\}/g, (_, i) => a[i] ?? ""); };
 const fmtNum = (v) => { const x = String(Math.round(v * 1000) / 1000); return LANG === "en" ? x : x.replace(".", ","); };
 const parseNum = (s) => { const v = parseFloat(String(s).replace(",", ".")); return isFinite(v) ? v : 0; };
-const UNIT_NAMES = { "St\u00fcck": ["St\u00fcck", "St\u00fcck"], Packung: ["Packung", "Packungen"], Dose: ["Dose", "Dosen"], Flasche: ["Flasche", "Flaschen"], Kiste: ["Kiste", "Kisten"], Sixpack: ["Sixpack", "Sixpacks"], Bund: ["Bund", "Bund"], g: ["Gramm", "Gramm"], kg: ["kg", "kg"], ml: ["ml", "ml"], l: ["Liter", "Liter"] };
-const UNIT_NAMES_EN = { "St\u00fcck": ["piece", "pieces"], Packung: ["pack", "packs"], Dose: ["can", "cans"], Flasche: ["bottle", "bottles"], Kiste: ["crate", "crates"], Sixpack: ["six-pack", "six-packs"], Bund: ["bunch", "bunches"], g: ["g", "g"], kg: ["kg", "kg"], ml: ["ml", "ml"], l: ["litre", "litres"] };
+const UNIT_NAMES = { "St\u00fcck": ["St\u00fcck", "St\u00fcck"], Packung: ["Packung", "Packungen"], Dose: ["Dose", "Dosen"], Glas: ["Glas", "Gl\u00e4ser"], Tube: ["Tube", "Tuben"], Flasche: ["Flasche", "Flaschen"], Kiste: ["Kiste", "Kisten"], Sixpack: ["Sixpack", "Sixpacks"], Bund: ["Bund", "Bund"], g: ["Gramm", "Gramm"], kg: ["kg", "kg"], ml: ["ml", "ml"], l: ["Liter", "Liter"] };
+const UNIT_NAMES_EN = { "St\u00fcck": ["piece", "pieces"], Packung: ["pack", "packs"], Dose: ["can", "cans"], Glas: ["jar", "jars"], Tube: ["tube", "tubes"], Flasche: ["bottle", "bottles"], Kiste: ["crate", "crates"], Sixpack: ["six-pack", "six-packs"], Bund: ["bunch", "bunches"], g: ["g", "g"], kg: ["kg", "kg"], ml: ["ml", "ml"], l: ["litre", "litres"] };
 const unitName = (u, v) => ((LANG === "en" ? UNIT_NAMES_EN : UNIT_NAMES)[u] || [u, u])[v === 1 ? 0 : 1];
+/* g und kg (bzw. ml und l) werden zusammengerechnet: 500 g + 1 kg = 1,5 kg.
+   Verschiedene Mengenarten (z. B. g und St\u00fcck) bleiben bewusst getrennt. */
+const UNIT_PAIRS = [["g", "kg"], ["ml", "l"]];
 function amountText(entry) {
   if (!entry) return "";
-  const sum = {};
-  for (const a of entry.amounts) sum[a.unit] = (sum[a.unit] || 0) + a.qty;
-  return Object.entries(sum).map(([u, v]) => `${fmtNum(v)} ${unitName(u, v)}`).join(" + ");
+  const sum = [];
+  for (const a of entry.amounts) { const x = sum.find((p) => p[0] === a.unit); if (x) x[1] += a.qty; else sum.push([a.unit, a.qty]); }
+  for (const [small, big] of UNIT_PAIRS) {
+    const i = sum.findIndex((p) => p[0] === small), j = sum.findIndex((p) => p[0] === big);
+    if (i < 0 || j < 0) continue;
+    const tot = sum[i][1] + sum[j][1] * 1000;
+    sum[Math.min(i, j)] = tot >= 1000 ? [big, Math.round(tot) / 1000] : [small, tot];
+    sum.splice(Math.max(i, j), 1);
+  }
+  return sum.map(([u, v]) => `${fmtNum(v)} ${unitName(u, v)}`).join(" + ");
 }
 const stepOf = (u, v) => (u === "g" || u === "ml") ? (v < 1000 ? 50 : 100) : (u === "kg" || u === "l") ? 0.5 : 1;
 function stepVal(u, v, dir) {
