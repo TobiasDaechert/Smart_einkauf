@@ -6,19 +6,6 @@
         "description": "Lernende Einkaufsliste einrichten. Danach die Karte „custom:smart-einkauf-card“ auf einem Dashboard hinzufügen."
       }
     },
-    "abort": {
-      "single_instance_allowed": "Smart Einkauf ist bereits eingerichtet."
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "Smart Einkauf – Optionen",
-        "description": "Eingangsliste: Neue Einträge dieser To-do-Liste werden automatisch auf die Einkaufsliste übernommen und dort gelöscht. Für Amazon Echo die Alexa-Einkaufsliste aus der Integration „Alexa Devices“ wählen. Leer lassen = aus.",
-        "data": {
-          "inbox_entity": "Eingangsliste (z. B. Alexa-Einkaufsliste)"
-        }
-      }
-    }
+    "abort": { "single_instance_allowed": "Smart Einkauf ist bereits eingerichtet." }
   }
 }

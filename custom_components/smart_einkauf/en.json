@@ -1,0 +1,6 @@
+{
+  "config": {
+    "step": { "user": { "title": "Smart Einkauf", "description": "Set up the learning shopping list." } },
+    "abort": { "single_instance_allowed": "Already configured." }
+  }
+}

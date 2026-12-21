@@ -21,7 +21,7 @@ MAX_OP_IDS = 500
 DEFAULT_STORES = ["Kaufland", "Lidl", "Aldi", "Apotheke", "Bauhaus", "Netto"]
 DEFAULT_SETTINGS = {"background": "verlauf", "image": "", "dim": 40, "media": "icons", "theme": "klassisch", "finish_button": True}
 MEDIA_MODES = ("icons", "photos")
-UNITS = ["Stück", "Packung", "Dose", "Flasche", "Kiste", "Sixpack", "Bund", "g", "kg", "ml", "l"]
+UNITS = ["Stück", "Packung", "Dose", "Glas", "Tube", "Flasche", "Kiste", "Sixpack", "Bund", "g", "kg", "ml", "l"]
 MANUAL = "manuell"
 
 _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})

@@ -1,22 +1,13 @@
 {
   "domain": "smart_einkauf",
   "name": "Smart Einkauf",
-  "codeowners": [
-    "@TobiasDaechert"
-  ],
+  "version": "1.9.4",
   "config_flow": true,
-  "dependencies": [
-    "http",
-    "frontend",
-    "panel_custom",
-    "websocket_api",
-    "todo"
-  ],
-  "documentation": "https://github.com/TobiasDaechert/smart-einkauf",
-  "integration_type": "service",
+  "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
+  "documentation": "https://www.home-assistant.io/",
+  "codeowners": [],
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/TobiasDaechert/smart-einkauf/issues",
-  "requirements": [],
+  "integration_type": "service",
   "single_config_entry": true,
-  "version": "2.0.0"
+  "requirements": []
 }
