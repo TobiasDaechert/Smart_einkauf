@@ -18,7 +18,7 @@ Lernende Einkaufsliste für Home Assistant – mit Läden, gelernter Abhak-Reihe
 ## Installation über HACS
 
 1. HACS öffnen → oben rechts **⋮** → **Benutzerdefinierte Repositories**.
-2. Repository `https://github.com/TobiasDaechert/smart-einkauf` eintragen, Typ **Integration**, hinzufügen.
+2. Repository `https://github.com/TobiasDaechert/smart_einkauf` eintragen, Typ **Integration**, hinzufügen.
 3. **Smart Einkauf** in HACS suchen und **Herunterladen**.
 4. Home Assistant neu starten.
 5. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Smart Einkauf**.
